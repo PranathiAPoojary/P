@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pranathi.A Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #fffafc;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #ffb6c1;
+      padding: 12px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff1493;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ff1493;
+    }
+
+    section {
+      padding: 100px 80px;
+      min-height: 100vh;
+    }
+
+    /* HOME */
+    .home {
+      margin-top: 80px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .home-text {
+      flex: 2;
+      min-width: 300px;
+    }
+
+    .home-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    .home-text h2 span {
+      color: #ff1493;
+    }
+
+    .home-text p {
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ff69b4;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 8px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #ff1493;
+      transform: scale(1.05);
+    }
+
+    .home-image img {
+      width: 280px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    /* ABOUT */
+    .about-profile {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .profile-pic {
+      width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .decorative-mark {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: #ff69b4;
+      border-radius: 50%;
+      top: 20px;
+      left: 20px;
+    }
+
+    .about-text {
+      flex: 2;
+      min-width: 300px;
+    }
+
+    .about-text h2 {
+      color: #ff1493;
+      margin-bottom: 15px;
+    }
+
+    .about-text p {
+      line-height: 1.6;
+    }
+
+    .skills {
+      text-align: center;
+    }
+
+    .skills h3 {
+      margin-bottom: 25px;
+      color: #ff1493;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-box {
+      background: #ffe4ec;
+      padding: 20px;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .skill-box:hover {
+      background: #ffb6c1;
+      transform: translateY(-5px);
+    }
+
+    /* PROJECTS */
+    .projects h2 {
+      color: #ff1493;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: #fff;
+      border: 1px solid #ffcce5;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+    }
+
+    .project-card h3 {
+      color: #ff1493;
+      margin-bottom: 10px;
+    }
+
+    .project-link {
+      color: #ff1493;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* ACHIEVEMENTS */
+    .achievements h2 {
+      color: #ff1493;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .achievement-card {
+      display: flex;
+      align-items: center;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 30px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .color-band {
+      width: 10px;
+      background: #ff69b4;
+      height: 100%;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    /* CONTACT */
+    .contact h2 {
+      text-align: center;
+      color: #ff1493;
+      margin-bottom: 30px;
+    }
+
+    .contact-form {
+      width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .contact-form button {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background: #ff1493;
+      transform: scale(1.05);
+    }
+
+    .social-links {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .social-links a {
+      color: #ff1493;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #ffe4ec;
+      color: #333;
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+      }
+      section {
+        padding: 100px 30px;
+      }
+      .contact-form {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="logo">Pranathi A</h1>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="home">
+    <div class="home-text">
+      <h2>Hello, I’m <span>Pranathi A</span></h2>
+      <p>Welcome to my creative world! I’m a Computer Science student who loves building innovative and elegant web experiences using HTML, CSS, and JavaScript.</p>
+      <a href="#projects" class="btn">Explore My Work</a>
+    </div>
+    <div class="home-image">
+      <img src="pranathi.jpg" alt="Pranathi's Photo">
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-profile">
+      <img src="profile.jpg" alt="Profile" class="profile-pic">
+      <div class="decorative-mark"></div>
+      <div class="about-text">
+        <h2>The Story Behind Me</h2>
+        <p>I’m a passionate and creative developer exploring the world of web technologies. My curiosity for design and innovation drives me to create beautiful and functional digital experiences. I love blending logic and creativity in my projects.</p>
+      </div>
+    </div>
+
+    <div class="skills">
+      <h3>My Skills</h3>
+      <div class="skills-grid">
+        <div class="skill-box">HTML</div>
+        <div class="skill-box">CSS</div>
+        <div class="skill-box">JavaScript</div>
+        <div class="skill-box">React</div>
+        <div class="skill-box">Java</div>
+        <div class="skill-box">Python</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="projects">
+    <h2>The Lab of Creations</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>Netflix Clone</h3>
+        <p>A React-based Netflix replica using TMDB API and Firebase Authentication.</p>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+      <div class="project-card">
+        <h3>TripMate</h3>
+        <p>Smart Group Travel Expense Manager with OCR, offline sync, and UPI integration.</p>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>A fully responsive, aesthetic portfolio built using only HTML and CSS.</p>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="achievements">
+    <h2>Milestones Gallery</h2>
+    <div class="achievement-card">
+      <div class="color-band"></div>
+      <div class="content">
+        <h3>🏆Participated In Web Design Hackathon</h3>
+        <p>Recognized for creating an innovative and user-friendly UI design.</p>
+      </div>
+    </div>
+
+    <div class="achievement-card">
+      <div class="color-band"></div>
+      <div class="content">
+        <h3>🎯 Academic Excellence</h3>
+        <p>Maintained outstanding academic performance throughout the course.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Connect with Me</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="social-links">
+      <p>Follow me:</p>
+      <a href="#">Instagram</a> |
+      <a href="#">LinkedIn</a> |
+      <a href="#">GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Pranathi A | Crafted with 💖 using HTML & CSS
+  </footer>
+</body>
+</html>
